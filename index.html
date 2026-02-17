@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor & Arte | Restaurante Gourmet</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Sabor<span>&</span>Arte</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Experiencias que alimentan el alma</h1>
+            <p>Cocina artesanal con ingredientes frescos de la huerta a tu mesa.</p>
+            <a href="#menu" class="btn">Ver Menú</a>
+        </div>
+    </section>
+
+ <section id="menu" class="services">
+    <h2>Nuestro Menú Especial</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>Entradas</h3>
+            <p>Bruschettas y ensaladas frescas.</p>
+            <button class="btn-detalle" onclick="mostrarDetalles('entradas')">Ver Detalles</button>
+        </div>
+        <div class="card">
+            <h3>Platos Fuertes</h3>
+            <p>Carnes, pastas y especialidades.</p>
+            <button class="btn-detalle" onclick="mostrarDetalles('fuertes')">Ver Detalles</button>
+        </div>
+        <div class="card">
+            <h3>Postres</h3>
+            <p>Dulzura artesanal para finalizar.</p>
+            <button class="btn-detalle" onclick="mostrarDetalles('postres')">Ver Detalles</button>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+function mostrarDetalles(tipo) {
+    let titulo = "";
+    let lista = "";
+    let imagen = "";
+
+   
+    if (tipo === 'entradas') {
+        titulo = "Nuestras Entradas";
+        lista = "• Bruschettas de Pomodoro ($8)\n• Tabla de Quesos ($15)\n• Ensalada César ($12)";
+        imagen = "https://images.unsplash.com/photo-1572441713132-c542fc4fe282?w=400";
+    } else if (tipo === 'fuertes') {
+        titulo = "Platos Principales";
+        lista = "• Lasaña de la Casa ($18)\n• Ribeye a la Pimienta ($25)\n• Salmón al Horno ($22)";
+        imagen = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400";
+    } else if (tipo === 'postres') {
+        titulo = "Postres Artesanales";
+        lista = "• Tiramisú Clásico ($7)\n• Volcán de Chocolate ($9)\n• Cheesecake de Maracuyá ($8)";
+        imagen = "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=400";
+    }
+
+   
+    Swal.fire({
+        title: titulo,
+        text: lista,
+        imageUrl: imagen,
+        imageWidth: 400,
+        imageHeight: 200,
+        imageAlt: 'Imagen del menú',
+        confirmButtonText: '¡Genial!',
+        confirmButtonColor: '#d35400'
+    });
+}
+</script>
+
+    <section id="nosotros" class="about">
+        <div class="about-text">
+            <h2>Sobre Nosotros</h2>
+            <p>Desde 2010, nos dedicamos a rescatar los sabores tradicionales con un toque moderno. Creemos que la comida es un lenguaje universal de amor.</p>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <p>&copy; 2026 Sabor & Arte - Todos los derechos reservados por Alejandro Vera Lazo</p>
+        <p>Calle Dorado Montero 13 | Tel: +34 641 256 504</p>
+    </footer>
+
+</body>
+</html>
